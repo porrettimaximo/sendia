@@ -1,8 +1,8 @@
 {
-  "name": "iamed",
+  "name": "sendia",
   "version": "0.1.0",
   "private": true,
-  "description": "IAMED - Copiloto clinico en tiempo real",
+  "description": "SENDIA - Sistema de Evaluacion y Navegacion de Datos para Intervencion Asistida",
   "workspaces": [
     "contracts",
     "gateway",

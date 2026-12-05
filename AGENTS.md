@@ -1,4 +1,4 @@
-# AGENTS.md — Arnés de Ingeniería IAMED
+# AGENTS.md — Arnés de Ingeniería SENDIA (IAMED)
 
 ## Fuente de verdad y memoria
 - **Arquitectura y plan:** `docs/00_BLOQUES_DESARROLLO_Y_BRECHAS.pdf`

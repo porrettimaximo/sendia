@@ -1,6 +1,7 @@
-# IAMED
+# SENDIA
 
-**Copiloto clínico en tiempo real** para detección temprana de deterioro, monitoreo multipaciente y guía de protocolos críticos.
+**SENDIA — Sistema de Evaluación y Navegación de Datos para Intervención Asistida**  
+Copiloto clínico en tiempo real para detección temprana de deterioro, monitoreo multipaciente y guía de protocolos críticos.
 
 ## Estructura del monorepo
 
