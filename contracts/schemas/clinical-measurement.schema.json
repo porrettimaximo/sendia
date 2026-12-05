@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iamed.local/schemas/clinical-measurement.v1.json",
+  "title": "IAMED Clinical Measurement Event v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "sequenceNumber",
+    "tenantId",
+    "patientId",
+    "encounterId",
+    "deviceId",
+    "parameter",
+    "measurementTime",
+    "receivedTime",
+    "quality",
+    "source"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 1 },
+    "eventType": { "const": "clinical.measurement" },
+    "schemaVersion": { "const": "1.0" },
+    "sequenceNumber": { "type": "integer", "minimum": 0 },
+    "tenantId": { "type": "string", "minLength": 1 },
+    "patientId": { "type": "string", "minLength": 1 },
+    "encounterId": { "type": "string", "minLength": 1 },
+    "deviceId": { "type": "string", "minLength": 1 },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "name", "value", "unit"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "measurementTime": { "type": "string", "format": "date-time" },
+    "receivedTime": { "type": "string", "format": "date-time" },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "source"],
+      "properties": {
+        "status": { "enum": ["valid", "suspect", "invalid"] },
+        "source": { "enum": ["medical-device", "manual-entry", "simulator"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "adapter"],
+      "properties": {
+        "protocol": { "enum": ["HL7", "BLE", "WIFI", "MANUAL", "SIMULATOR"] },
+        "adapter": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "iamed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IAMED - Copiloto clinico en tiempo real",
+  "workspaces": [
+    "contracts",
+    "gateway",
+    "backend",
+    "clinical-engine",
+    "simulator"
+  ],
+  "scripts": {
+    "test:contracts": "npm --workspace=contracts test"
+  }
+}

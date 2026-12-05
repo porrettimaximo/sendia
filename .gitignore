@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local data / DB / logs
+*.db
+*.sqlite
+*.log
+pgdata/
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

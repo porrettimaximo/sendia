@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hospital {
+  id    String @id @default(uuid()) @db.Uuid
+  name  String
+  wards Ward[]
+}
+
+model Ward {
+  id         String   @id @default(uuid()) @db.Uuid
+  hospitalId String   @db.Uuid
+  name       String
+  hospital   Hospital @relation(fields: [hospitalId], references: [id])
+  rooms      Room[]
+}
+
+model Room {
+  id     String @id @default(uuid()) @db.Uuid
+  wardId String @db.Uuid
+  code   String
+  ward   Ward   @relation(fields: [wardId], references: [id])
+  beds   Bed[]
+}
+
+model Bed {
+  id         String      @id @default(uuid()) @db.Uuid
+  roomId     String      @db.Uuid
+  code       String
+  room       Room        @relation(fields: [roomId], references: [id])
+  encounters Encounter[]
+}
+
+model Patient {
+  id                  String      @id @default(uuid()) @db.Uuid
+  medicalRecordNumber String      @unique
+  encounters          Encounter[]
+}
+
+model Encounter {
+  id                 String              @id @default(uuid()) @db.Uuid
+  patientId          String              @db.Uuid
+  bedId              String?             @db.Uuid
+  startAt            DateTime            @default(now())
+  endAt              DateTime?
+  patient            Patient             @relation(fields: [patientId], references: [id])
+  bed                Bed?                @relation(fields: [bedId], references: [id])
+  deviceAssignments  DeviceAssignment[]
+  monitoringSessions MonitoringSession[]
+}
+
+model Device {
+  id                String             @id @default(uuid()) @db.Uuid
+  manufacturer      String
+  model             String
+  serialNumber      String             @unique
+  protocol          String
+  deviceAssignments DeviceAssignment[]
+  connections       DeviceConnection[]
+}
+
+model DeviceAssignment {
+  id          String    @id @default(uuid()) @db.Uuid
+  deviceId    String    @db.Uuid
+  encounterId String    @db.Uuid
+  assignedAt  DateTime  @default(now())
+  releasedAt  DateTime?
+  device      Device    @relation(fields: [deviceId], references: [id])
+  encounter   Encounter @relation(fields: [encounterId], references: [id])
+}
+
+model DeviceConnection {
+  id          String    @id @default(uuid()) @db.Uuid
+  deviceId    String    @db.Uuid
+  status      String
+  connectedAt DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  device      Device    @relation(fields: [deviceId], references: [id])
+}
+
+model User {
+  id                 String                @id @default(uuid()) @db.Uuid
+  role               String
+  monitoringSessions MonitoringSession[]
+  acknowledgements   AlertAcknowledgement[]
+}
+
+model MonitoringSession {
+  id          String          @id @default(uuid()) @db.Uuid
+  encounterId String          @db.Uuid
+  userId      String          @db.Uuid
+  status      String
+  startedAt   DateTime        @default(now())
+  endedAt     DateTime?
+  encounter   Encounter       @relation(fields: [encounterId], references: [id])
+  user        User            @relation(fields: [userId], references: [id])
+  measurements Measurement[]
+  alerts      ClinicalAlert[]
+}
+
+model Measurement {
+  id                  String            @id @default(uuid()) @db.Uuid
+  monitoringSessionId String            @db.Uuid
+  parameter           String
+  value               Decimal           @db.Decimal(10, 3)
+  unit                String
+  measuredAt          DateTime
+  monitoringSession   MonitoringSession @relation(fields: [monitoringSessionId], references: [id])
+
+  @@index([monitoringSessionId, measuredAt])
+}
+
+model ClinicalAlert {
+  id                  String                 @id @default(uuid()) @db.Uuid
+  monitoringSessionId String                 @db.Uuid
+  category            String
+  priority            String
+  status              String
+  createdAt           DateTime               @default(now())
+  monitoringSession   MonitoringSession      @relation(fields: [monitoringSessionId], references: [id])
+  acknowledgements    AlertAcknowledgement[]
+}
+
+model AlertAcknowledgement {
+  id             String        @id @default(uuid()) @db.Uuid
+  alertId        String        @db.Uuid
+  userId         String        @db.Uuid
+  acknowledgedAt DateTime      @default(now())
+  note           String?
+  alert          ClinicalAlert @relation(fields: [alertId], references: [id])
+  user           User          @relation(fields: [userId], references: [id])
+}
